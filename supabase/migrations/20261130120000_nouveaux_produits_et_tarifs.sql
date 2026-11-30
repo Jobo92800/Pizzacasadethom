@@ -25,8 +25,8 @@ JOIN (VALUES
   ('tomate', 'La Brazil', 'tomate, poulet, champignons, fromage', '/pizzas/brazil.webp', 15),
   ('creme', 'La Burrata', 'crème, jambon, mâche, burrata', '/pizzas/burrata.webp', 12),
   ('creme', 'La Jet Set', 'crème, pommes de terre, viande, fromage', '/pizzas/jet-set.webp', 13),
-  ('burgers', 'Burger Le Mielleux', 'Pain maison, steak, chèvre, miel, oignons confits, épinards', '/pizzas/burger-mielleux.webp', 8),
-  ('burgers', 'Burger Le Normand', 'Pain maison, steak, camembert, salade, sauce', '/pizzas/burger-normand.webp', 9)
+  ('burgers', 'Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, épinards', '/pizzas/burger-mielleux.webp', 8),
+  ('burgers', 'Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce', '/pizzas/burger-normand.webp', 9)
 ) AS v(slug, name, ingredients, image, sort_order) ON c.slug = v.slug
 WHERE NOT EXISTS (SELECT 1 FROM menu_items m WHERE m.name = v.name AND m.category_id = c.id);
 
@@ -264,12 +264,12 @@ UPDATE menu_items m
 SET ingredients = v.ingredients
 FROM (VALUES
   ('Burger Classique', 'Pain maison, steak haché, salade, tomate, oignons, cheddar, sauce burger'),
-  ('Burger Case Vegas', 'Pain maison, steak, bacon, cheddar, salade, sauce barbecue, oignons frits, mayo'),
-  ('Burger Rustique', 'Pain maison, steak, raclette, oignons frits, jambon cru, galette de pomme de terre'),
-  ('Burger Alpin', 'Pain maison, steak, reblochon, lardons, raclette, galette de pomme de terre'),
+  ('Burger Case Vegas', 'Pain maison, steak haché, bacon, cheddar, salade, sauce barbecue, oignons frits, mayo'),
+  ('Burger Rustique', 'Pain maison, steak haché, raclette, oignons frits, jambon cru, galette de pomme de terre'),
+  ('Burger Alpin', 'Pain maison, steak haché, reblochon, lardons, raclette, galette de pomme de terre'),
   ('Burger Prestige', 'Pain maison, foie gras, confit d''oignons, mâche, tranche de magret'),
-  ('Burger Le Mielleux', 'Pain maison, steak, chèvre, miel, oignons confits, épinards'),
-  ('Burger Le Normand', 'Pain maison, steak, camembert, salade, sauce'),
+  ('Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, épinards'),
+  ('Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce'),
   ('Cévenole', 'oignons, lardons, fromage'),
   ('Lune de miel', 'chèvre, miel'),
   ('Norvégienne', 'saumon fumé, citron, basilic'),
