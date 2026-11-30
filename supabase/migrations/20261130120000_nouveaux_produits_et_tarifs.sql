@@ -40,7 +40,6 @@ JOIN (VALUES
   ('Burger Classique', 'Double', 13.50, 2),
   ('Burger Case Vegas', 'Simple', 12.50, 1),
   ('Burger Case Vegas', 'Double', 15.50, 2),
-  ('Burger Le Veggie', 'Simple', 12.50, 1),
   ('Burger Rustique', 'Simple', 13.50, 1),
   ('Burger Rustique', 'Double', 15.50, 2),
   ('Burger Alpin', 'Simple', 14.50, 1),
@@ -153,7 +152,6 @@ FROM (VALUES
   ('Burger Classique', 'Double', 13.50, 2),
   ('Burger Case Vegas', 'Simple', 12.50, 1),
   ('Burger Case Vegas', 'Double', 15.50, 2),
-  ('Burger Le Veggie', 'Simple', 12.50, 1),
   ('Burger Rustique', 'Simple', 13.50, 1),
   ('Burger Rustique', 'Double', 15.50, 2),
   ('Burger Alpin', 'Simple', 14.50, 1),
@@ -261,7 +259,52 @@ FROM (VALUES
      JOIN categories c ON c.id = m.category_id AND c.slug <> 'plaques'
 WHERE o.menu_item_id = m.id AND m.name = v.item_name AND o.name = v.name;
 
--- 3. Retrait de La Brooklyn (retiree de la carte)
--- Le seed d'origine la cree ; sans ce DELETE un rejeu complet des migrations
--- la ferait revenir. Les options partent en cascade (ON DELETE CASCADE).
-DELETE FROM menu_items WHERE name = 'La Brooklyn';
+-- 3. Recettes à jour (plusieurs ont été revues depuis le seed d'origine)
+UPDATE menu_items m
+SET ingredients = v.ingredients
+FROM (VALUES
+  ('Burger Classique', 'Pain maison, steak haché, salade, tomate, oignons, cheddar, sauce burger'),
+  ('Burger Case Vegas', 'Pain maison, steak, bacon, cheddar, salade, sauce barbecue, oignons frits, mayo'),
+  ('Burger Rustique', 'Pain maison, steak, raclette, oignons frits, jambon cru, galette de pomme de terre'),
+  ('Burger Alpin', 'Pain maison, steak, reblochon, lardons, raclette, galette de pomme de terre'),
+  ('Burger Prestige', 'Pain maison, foie gras, confit d''oignons, mâche, tranche de magret'),
+  ('Burger Le Mielleux', 'Pain maison, steak, chèvre, miel, oignons confits, épinards'),
+  ('Burger Le Normand', 'Pain maison, steak, camembert, salade, sauce'),
+  ('Cévenole', 'oignons, lardons, fromage'),
+  ('Lune de miel', 'chèvre, miel'),
+  ('Norvégienne', 'saumon fumé, citron, basilic'),
+  ('Bianca', 'mozzarella, chèvre, camembert, roquefort'),
+  ('Indienne', 'crème, curry, poulet'),
+  ('Savoyarde', 'oignons, lardons, reblochon, pommes de terre'),
+  ('Campagnarde', 'crème, mozzarella, chèvre, champignons'),
+  ('Forestière', 'crème, mozzarella, champignons'),
+  ('Carnivore', 'crème, oignons, kebab, merguez'),
+  ('Kebab', 'poivrons, oignons, viande kebab'),
+  ('La Spéciale', 'crème, morilles, chèvre, mâche, parmesan'),
+  ('La Burrata', 'crème, jambon, mâche, burrata'),
+  ('La Jet Set', 'crème, pommes de terre, viande, fromage'),
+  ('Soleil de miel', 'sauce tomate et crème fraîche, chèvre, miel, curry'),
+  ('La Burger', 'sauce tomate et crème fraîche, oignons, cheddar, graines de sésame'),
+  ('Pêcheur', 'tomate, fruits de mer, fromage, persillade'),
+  ('4 Fromages', 'tomate, chèvre, roquefort, mozzarella, emmental'),
+  ('Cowboy', 'tomate, bœuf haché, oignons, œuf, poivrons, fromage'),
+  ('Nénette', 'tomate, mozzarella, pesto, tomates confites, olives'),
+  ('Royale', 'tomate, jambon, champignons, fromage'),
+  ('4 Saisons', 'tomate, artichaut, poivrons, tomates fraîches, persillade, oignons, champignons, fromage'),
+  ('L''Italienne', 'tomate, jambon cru, tomate fraîche, mozzarella, mâche, balsamique, parmesan'),
+  ('Cannibale', 'tomate, bœuf haché, poulet, oignons, merguez ou lardons, fromage, sauce barbecue'),
+  ('L''Héraultaise', 'tomate, roquefort, chorizo, merguez, fromage'),
+  ('Calzone gratinée', 'crème fraîche ou tomate, 3 ingrédients au choix'),
+  ('Orientale', 'tomate, chorizo, lardons, poivrons, fromage'),
+  ('La Reine', 'tomate, jambon, mozzarella, fromage'),
+  ('Napolitaine', 'tomate, anchois, fromage, olive'),
+  ('Marguerite', 'tomate, mozzarella, olives'),
+  ('L''Espagnole', 'tomate, fromage, lardons'),
+  ('La Brazil', 'tomate, poulet, champignons, fromage')
+) AS v(name, ingredients)
+WHERE m.name = v.name;
+
+-- 4. Produits retirés de la carte
+-- Le seed d'origine les crée ; sans ce DELETE un rejeu complet des migrations
+-- les ferait revenir. Les options partent en cascade (ON DELETE CASCADE).
+DELETE FROM menu_items WHERE name IN ('La Brooklyn', 'Burger Le Veggie');
