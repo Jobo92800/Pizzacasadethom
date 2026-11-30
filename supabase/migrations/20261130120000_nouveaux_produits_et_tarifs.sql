@@ -20,9 +20,9 @@ INSERT INTO menu_items (category_id, name, ingredients, image, sort_order)
 SELECT c.id, v.name, v.ingredients, v.image, v.sort_order
 FROM categories c
 JOIN (VALUES
-  ('tomate', 'Marguerite', 'tomate, mozzarella, olives', '/pizzas/marguerite.webp', 13),
-  ('tomate', 'L''Espagnole', 'tomate, fromage, lardons', '/pizzas/espagnole.webp', 14),
-  ('tomate', 'La Brazil', 'tomate, poulet, champignons, fromage', '/pizzas/brazil.webp', 15),
+  ('tomate', 'Marguerite', 'tomate, mozzarella, emmental, olives', '/pizzas/marguerite.webp', 13),
+  ('tomate', 'L''Espagnole', 'tomate, mozzarella, emmental, chorizo, lardons ou poivrons', '/pizzas/espagnole.webp', 14),
+  ('tomate', 'La Brazil', 'tomate, mozzarella, emmental, oignons, poulet, champignons, sauce brésil', '/pizzas/brazil.webp', 15),
   ('creme', 'La Burrata', 'crème, jambon, mâche, burrata', '/pizzas/burrata.webp', 12),
   ('creme', 'La Jet Set', 'crème, mozzarella, emmental, pommes de terre, foie gras, oignons confits', '/pizzas/jet-set.webp', 13),
   ('burgers', 'Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, mâche', '/pizzas/burger-mielleux.webp', 8),
@@ -289,22 +289,22 @@ FROM (VALUES
   ('La Jet Set', 'crème, mozzarella, emmental, pommes de terre, foie gras, oignons confits'),
   ('Soleil de miel', 'sauce tomate et crème fraîche, mozzarella, emmental, chèvre, viande hachée, miel, curry'),
   ('La Burger', 'sauce tomate et crème fraîche, mozzarella, emmental, cheddar, oignons, tomate fraîche, viande hachée, sauce burger, graines de sésame'),
-  ('Pêcheur', 'tomate, fruits de mer, fromage, persillade'),
+  ('Pêcheur', 'tomate, fruits de mer, mozzarella, emmental, persillade'),
   ('4 Fromages', 'tomate, chèvre, roquefort, mozzarella, emmental'),
-  ('Cowboy', 'tomate, bœuf haché, oignons, œuf, poivrons, fromage'),
+  ('Cowboy', 'tomate, bœuf haché, oignons, œuf, poivrons, mozzarella, emmental'),
   ('Nénette', 'tomate, mozzarella, pesto, tomates confites, olives'),
-  ('Royale', 'tomate, jambon, champignons, fromage'),
-  ('4 Saisons', 'tomate, artichaut, poivrons, tomates fraîches, persillade, oignons, champignons, fromage'),
+  ('Royale', 'tomate, jambon, champignons, mozzarella, emmental'),
+  ('4 Saisons', 'tomate, artichaut, poivrons, tomates fraîches, persillade, oignons, champignons, mozzarella, emmental'),
   ('L''Italienne', 'tomate, jambon cru, tomate fraîche, mozzarella, mâche, balsamique, parmesan'),
-  ('Cannibale', 'tomate, bœuf haché, poulet, oignons, merguez ou lardons, fromage, sauce barbecue'),
-  ('L''Héraultaise', 'tomate, roquefort, chorizo, merguez, fromage'),
-  ('Calzone gratinée', 'crème fraîche ou tomate, 3 ingrédients au choix'),
-  ('Orientale', 'tomate, chorizo, lardons, poivrons, fromage'),
-  ('La Reine', 'tomate, jambon, mozzarella, fromage'),
-  ('Napolitaine', 'tomate, anchois, fromage, olive'),
-  ('Marguerite', 'tomate, mozzarella, olives'),
-  ('L''Espagnole', 'tomate, fromage, lardons'),
-  ('La Brazil', 'tomate, poulet, champignons, fromage')
+  ('Cannibale', 'tomate, bœuf haché, poulet, oignons, merguez ou lardons, mozzarella, emmental, sauce barbecue'),
+  ('L''Héraultaise', 'tomate, roquefort, chorizo, merguez, mozzarella, emmental'),
+  ('Calzone gratinée', 'crème fraîche ou tomate, mozzarella, emmental, 3 ingrédients au choix'),
+  ('Orientale', 'tomate, merguez, lardons, poivrons, mozzarella, emmental'),
+  ('La Reine', 'tomate, jambon, mozzarella, emmental'),
+  ('Napolitaine', 'tomate, anchois, mozzarella, emmental, olive'),
+  ('Marguerite', 'tomate, mozzarella, emmental, olives'),
+  ('L''Espagnole', 'tomate, mozzarella, emmental, chorizo, lardons ou poivrons'),
+  ('La Brazil', 'tomate, mozzarella, emmental, oignons, poulet, champignons, sauce brésil')
 ) AS v(name, ingredients)
 WHERE m.name = v.name;
 
