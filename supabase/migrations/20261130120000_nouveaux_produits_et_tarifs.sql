@@ -25,8 +25,8 @@ JOIN (VALUES
   ('tomate', 'La Brazil', 'tomate, poulet, champignons, fromage', '/pizzas/brazil.webp', 15),
   ('creme', 'La Burrata', 'crème, jambon, mâche, burrata', '/pizzas/burrata.webp', 12),
   ('creme', 'La Jet Set', 'crème, pommes de terre, viande, fromage', '/pizzas/jet-set.webp', 13),
-  ('burgers', 'Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, épinards', '/pizzas/burger-mielleux.webp', 8),
-  ('burgers', 'Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce', '/pizzas/burger-normand.webp', 9)
+  ('burgers', 'Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, mâche', '/pizzas/burger-mielleux.webp', 8),
+  ('burgers', 'Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce mayonnaise, oignons confits', '/pizzas/burger-normand.webp', 9)
 ) AS v(slug, name, ingredients, image, sort_order) ON c.slug = v.slug
 WHERE NOT EXISTS (SELECT 1 FROM menu_items m WHERE m.name = v.name AND m.category_id = c.id);
 
@@ -126,10 +126,11 @@ JOIN (VALUES
   ('Orientale', 'Ø33 cm', 12.50, 1),
   ('Orientale', 'Ø40 cm', 16.50, 2),
   ('Orientale', 'Plaque', 21.00, 3),
-  ('La Reine', 'Œuf', 0.00, 0),
   ('La Reine', 'Ø33 cm', 11.00, 1),
   ('La Reine', 'Ø40 cm', 15.50, 2),
   ('La Reine', 'Plaque', 19.00, 3),
+  ('La Reine', 'Œuf Ø33', 1.50, 10),
+  ('La Reine', 'Œuf Ø40', 2.00, 11),
   ('Napolitaine', 'Ø33 cm', 11.00, 1),
   ('Napolitaine', 'Ø40 cm', 15.50, 2),
   ('Napolitaine', 'Plaque', 19.00, 3),
@@ -238,10 +239,11 @@ FROM (VALUES
   ('Orientale', 'Ø33 cm', 12.50, 1),
   ('Orientale', 'Ø40 cm', 16.50, 2),
   ('Orientale', 'Plaque', 21.00, 3),
-  ('La Reine', 'Œuf', 0.00, 0),
   ('La Reine', 'Ø33 cm', 11.00, 1),
   ('La Reine', 'Ø40 cm', 15.50, 2),
   ('La Reine', 'Plaque', 19.00, 3),
+  ('La Reine', 'Œuf Ø33', 1.50, 10),
+  ('La Reine', 'Œuf Ø40', 2.00, 11),
   ('Napolitaine', 'Ø33 cm', 11.00, 1),
   ('Napolitaine', 'Ø40 cm', 15.50, 2),
   ('Napolitaine', 'Plaque', 19.00, 3),
@@ -268,8 +270,8 @@ FROM (VALUES
   ('Burger Rustique', 'Pain maison, steak haché, raclette, oignons frits, jambon cru, galette de pomme de terre'),
   ('Burger Alpin', 'Pain maison, steak haché, reblochon, lardons, raclette, galette de pomme de terre'),
   ('Burger Prestige', 'Pain maison, steak haché, foie gras, confit d''oignons, mâche, tranche de magret'),
-  ('Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, épinards'),
-  ('Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce'),
+  ('Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, mâche'),
+  ('Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce mayonnaise, oignons confits'),
   ('Cévenole', 'oignons, lardons, fromage'),
   ('Lune de miel', 'chèvre, miel'),
   ('Norvégienne', 'saumon fumé, citron, basilic'),
