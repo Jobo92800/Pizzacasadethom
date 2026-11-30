@@ -267,7 +267,7 @@ FROM (VALUES
   ('Burger Case Vegas', 'Pain maison, steak haché, bacon, cheddar, salade, sauce barbecue, oignons frits, mayo'),
   ('Burger Rustique', 'Pain maison, steak haché, raclette, oignons frits, jambon cru, galette de pomme de terre'),
   ('Burger Alpin', 'Pain maison, steak haché, reblochon, lardons, raclette, galette de pomme de terre'),
-  ('Burger Prestige', 'Pain maison, foie gras, confit d''oignons, mâche, tranche de magret'),
+  ('Burger Prestige', 'Pain maison, steak haché, foie gras, confit d''oignons, mâche, tranche de magret'),
   ('Burger Le Mielleux', 'Pain maison, steak haché, chèvre, miel, oignons confits, épinards'),
   ('Burger Le Normand', 'Pain maison, steak haché, camembert, salade, sauce'),
   ('Cévenole', 'oignons, lardons, fromage'),
